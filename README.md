@@ -8,7 +8,7 @@
 
 | 名前 | 説明 | コード |
 | --- | --- | --- |
-| [emoji-resizer-fixed](youtube/emoji-resizer-fixed/) | ライブチャットの絵文字ピッカーの絵文字を拡大する。もう一度実行すると元のサイズに戻る | [bookmarklet.txt](youtube/emoji-resizer-fixed/bookmarklet.txt) |
+| [emoji-resizer-fixed](bookmarklets/youtube/emoji-resizer-fixed/) | ライブチャットの絵文字ピッカーの絵文字を拡大する。もう一度実行すると元のサイズに戻る | [bookmarklet.txt](bookmarklets/youtube/emoji-resizer-fixed/bookmarklet.txt) |
 
 ## 使い方
 
