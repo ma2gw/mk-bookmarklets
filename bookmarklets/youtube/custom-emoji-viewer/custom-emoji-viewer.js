@@ -9,7 +9,7 @@
     const chatDocument = document.querySelector("#chatframe")?.contentDocument;
     const images = [document, chatDocument]
         .filter(Boolean)
-        .flatMap(d => [...d.querySelectorAll("#emoji .CATEGORY_TYPE_CUSTOM img")]);
+        .flatMap(d => [...d.querySelectorAll("#emoji .CATEGORY_TYPE_CUSTOM img, #emoji yt-emoji-picker-upsell-category-renderer img")]);
 
     if (images.length === 0) {
         alert("絵文字ピッカーを開いてから実行してください。");
