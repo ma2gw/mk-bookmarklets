@@ -3,12 +3,15 @@ const path = require("path");
 const { minify } = require("terser");
 
 const ROOT = "bookmarklets";
+const INCLUDE_DEBUG = process.argv.includes("--debug");
+const TARGET_NAME = process.argv.slice(2).find(arg => !arg.startsWith("--"));
 
 (async () => {
     const builtPaths = new Set();
 
     for (const file of fs.readdirSync(ROOT, { recursive: true })) {
         if (path.extname(file) !== ".js") continue;
+        if (TARGET_NAME && path.basename(file, ".js") !== TARGET_NAME) continue;
 
         const inputPath = path.join(ROOT, file);
         const outputPath = path.join(
@@ -25,7 +28,10 @@ const ROOT = "bookmarklets";
         const source = fs.readFileSync(inputPath, "utf8");
 
         const result = await minify(source, {
-            compress: false,
+            compress: {
+                defaults: false,
+                drop_console: INCLUDE_DEBUG ? false : ["debug"],
+            },
             mangle: false,
             format: {
                 comments: false
