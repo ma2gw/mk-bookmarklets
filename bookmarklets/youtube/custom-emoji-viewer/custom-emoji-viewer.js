@@ -61,15 +61,16 @@
 
     const modal = document.createElement("dialog");
     modal.id = MODAL_ID;
+    modal.style.width = "50vw";
+    modal.closedBy = "any"; // モーダルの外側のクリックでも閉じる
+
+    const header = document.createElement("div");
+    header.style.cssText = "position: sticky; top: 0; background: Canvas;";
+    modal.appendChild(header);
 
     const buttons = document.createElement("div");
-    buttons.style.cssText = "position: sticky; top: 0; float: right; display: flex; flex-direction: column;";
-    modal.appendChild(buttons);
-
-    const closeButton = document.createElement("button");
-    closeButton.textContent = "close";
-    closeButton.addEventListener("click", () => modal.close());
-    buttons.appendChild(closeButton);
+    buttons.style.cssText = "display: flex; justify-content: space-between; margin-bottom: 8px;";
+    header.appendChild(buttons);
 
     const downloadAllButton = document.createElement("button");
     downloadAllButton.textContent = "download all";
@@ -99,13 +100,62 @@
     });
     buttons.appendChild(downloadAllButton);
 
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "close";
+    closeButton.addEventListener("click", () => modal.close());
+    buttons.appendChild(closeButton);
+
+    const textBar = document.createElement("div");
+    textBar.style.cssText = "display: flex;";
+    header.appendChild(textBar);
+
+    const textBox = document.createElement("input");
+    textBox.type = "text";
+    textBox.style.cssText = "flex: 1; min-width: 0;";
+    textBar.appendChild(textBox);
+
+    const clearButton = document.createElement("button");
+    clearButton.textContent = "clear";
+    clearButton.addEventListener("click", () => {
+        textBox.value = "";
+    });
+    textBar.appendChild(clearButton);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "copy";
+    copyButton.addEventListener("click", async event => {
+        await navigator.clipboard.writeText(textBox.value);
+
+        // クリック位置に一時的に表示する
+        const message = document.createElement("span");
+        message.textContent = "copied!";
+        message.style.cssText = `position: fixed; left: ${event.clientX}px; top: ${event.clientY}px; padding: 4px 8px; background: #000; color: #fff; pointer-events: none;`;
+        modal.appendChild(message);
+        setTimeout(() => message.remove(), 1000);
+    });
+    textBar.appendChild(copyButton);
+
     images.forEach(e => {
         console.log(e.src);
+        const item = document.createElement("div");
+        item.style.cssText = "display: inline-flex; flex-direction: column; align-items: center; margin: 4px;";
+
         const image = document.createElement("img");
         image.src = e.src.replace(SIZE_SUFFIX_REGEX, "");
         image.style.width = VIEW_SIZE_PX;
         image.style.height = VIEW_SIZE_PX;
-        modal.appendChild(image);
+        item.appendChild(image);
+
+        const label = document.createElement("button");
+        label.textContent = e.getAttribute("aria-label");
+        label.style.cursor = "pointer";
+        label.addEventListener("click", () => {
+            // カーソル位置に挿入し、カーソルを挿入した文字列の後ろに移す
+            textBox.setRangeText(label.textContent, textBox.selectionStart, textBox.selectionEnd, "end");
+        });
+        item.appendChild(label);
+
+        modal.appendChild(item);
     });
 
     document.body.appendChild(modal);
